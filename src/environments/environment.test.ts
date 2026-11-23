@@ -525,7 +525,7 @@ export const environment: BuildConfig = {
 
   accessibility: {
     cookieExpirationDuration: 7,
-    enablePrefersColorScheme: false,
+    enablePrefersColorScheme: true,
   },
 
   // Configuration for layout customization of metadata rendering in Item page

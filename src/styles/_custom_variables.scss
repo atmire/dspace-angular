@@ -1,7 +1,10 @@
 :root {
   --ds-content-spacing: #{$spacer}; // equivalent to Bootstrap spaces of size 3
 
-    --ds-button-height: #{$input-btn-padding-y * 2 + $input-btn-line-height + calculateRem(calc($input-btn-border-width*2))};
+  --ds-button-height: #{$input-btn-padding-y * 2 + $input-btn-line-height + calculateRem(calc($input-btn-border-width*2))};
+
+  --ds-loading-dot-color: #000;
+  --ds-loading-spinner-color: var(--bs-gray-600);
 
   --ds-card-height-percentage:98%;
   --ds-card-thumbnail-height:240px;
@@ -16,6 +19,8 @@
   --ds-live-region-z-index: 1030;
   // z-index of group form delete button in submission form to not overlay on the footer
   --ds-submission-inline-group-form-delete-z-index: 998;
+  --ds-focus-outline: 2px solid #{lighten($gray-700, 10%)};
+  --ds-focus-outline-offset: 2px;
 
   --ds-main-z-index: 1;
   --ds-nav-z-index: 10;

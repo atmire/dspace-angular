@@ -17,6 +17,11 @@
     --bs-body-bg-rgb: #{to-rgb($gray-900)};
     --ds-header-bg: #{$gray-900};
     --ds-navbar-bg: #{$gray-900};
+    .accordion {
+      --bs-accordion-btn-bg: #{$gray-800};
+      --bs-accordion-active-color: var(--bs-accordion-btn-color);
+      --bs-accordion-active-bg: var(--bs-accordion-btn-bg);
+    }
 
     // Surface
     --bs-secondary-bg: #{$gray-800};
@@ -29,10 +34,15 @@
     --ds-top-footer-bg: #{$gray-800};
     --ds-home-news-background-color: #{$gray-800};
     --ds-user-menu-bg: #{$gray-800};
+    --ds-loading-dot-color: #{$white};
 
     // Text
     --bs-body-color: #{$gray-300};
     --bs-body-color-rgb: #{to-rgb($gray-300)};
+    --bs-link-color: #{lighten($link-color, 30%)};
+    --bs-link-color-rgb: #{to-rgb(lighten($link-color, 30%))};
+    --bs-link-hover-color: #{lighten($link-color, 10%)};
+    --bs-link--hover-color-rgb: #{to-rgb(lighten($link-color, 10%))};
     --bs-emphasis-color: #{$white};
     --bs-emphasis-color-rgb: #{to-rgb($white)};
     --bs-secondary-color: #{rgba($gray-300, .75)};
@@ -43,11 +53,21 @@
     --ds-header-icon-color-hover: #{$white};
     --ds-expandable-navbar-link-color: #{$gray-300};
     --ds-expandable-navbar-link-color-hover: #{$white};
+    --ds-breadcrumb-link-color: var(--bs-link-color);
+    --ds-breadcrumb-link-active-color: var(--bs-body-color);
 
     // Border
     --bs-border-color: #{$gray-700};
     --bs-border-color-translucent: #{rgba($white, .15)};
     --ds-header-navbar-border-bottom-color: #{$gray-700};
     --ds-footer-border: 1px solid #{$gray-700};
+
+    .text-dark {
+      color: var(--bs-secondary-color) !important;
+    }
+
+    .btn-outline-secondary {
+      --bs-btn-color: var(--bs-secondary-color);
+    }
   }
 }

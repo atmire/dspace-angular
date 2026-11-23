@@ -739,7 +739,7 @@ export class DefaultAppConfig implements AppConfig {
   accessibility: AccessibilitySettingsConfig = {
     cookieExpirationDuration: 7,
     // When true, honour OS prefers-color-scheme: dark via CSS custom property remapping
-    enablePrefersColorScheme: false,
+    enablePrefersColorScheme: true,
   };
 
   // Layout configuration for authority-controlled metadata display

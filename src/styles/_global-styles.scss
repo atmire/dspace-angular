@@ -468,8 +468,8 @@ ngb-accordion {
     }
     &:focus {
         box-shadow: none;
-        outline: 2px solid lighten($gray-700, 10%);
-        outline-offset: 2px !important;
+        outline: var(--ds-focus-outline);
+        outline-offset: var(--ds-focus-outline-offset) !important;
     }
 }
 

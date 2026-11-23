@@ -10,7 +10,7 @@ span {
 span[class*="l-"] {
 	height: 4px;
 	width: 4px;
-	background: #000;
+	background: var(--ds-loading-dot-color);
 	display: inline-block;
 	margin: 12px 2px;
 
@@ -73,5 +73,5 @@ span.l-10 {-webkit-animation-delay: 0s;animation-delay: 0s;-ms-animation-delay: 
 }
 
 .spinner {
-  color: var(--bs-gray-600);
+  color: var(--ds-loading-spinner-color);
 }
