@@ -6,6 +6,16 @@
   --ds-loading-dot-color: #000;
   --ds-loading-spinner-color: var(--bs-gray-600);
 
+  // ngx-ui-switch (overridden in dark mode via _prefers_color_scheme.scss)
+  --ds-switch-bg: #ebebeb;
+  --ds-switch-border-color: #dfdfdf;
+  --ds-switch-label-color: #212529;
+  --ds-switch-knob-bg: #{$white};
+  --ds-switch-checked-bg: #ebebeb;
+  --ds-switch-checked-border-color: #dfdfdf;
+  --ds-switch-checked-label-color: #212529;
+  --ds-switch-checked-knob-bg: #{$white};
+
   --ds-card-height-percentage:98%;
   --ds-card-thumbnail-height:240px;
   --ds-dropdown-menu-max-height: 200px;
@@ -16,6 +26,7 @@
   --ds-login-logo-width:72px;
   --ds-submission-header-z-index: 1001;
   --ds-submission-footer-z-index: 999;
+  --ds-submission-footer-bg: var(--bs-gray-400);
   --ds-live-region-z-index: 1030;
   // z-index of group form delete button in submission form to not overlay on the footer
   --ds-submission-inline-group-form-delete-z-index: 998;
@@ -157,6 +168,10 @@
   --ds-dso-edit-authority-width: 150px;
   --ds-dso-edit-actions-width: 173px;
   --ds-dso-edit-virtual-tooltip-min-width: 300px;
+  --ds-dso-edit-metadata-row-bg: #{$white};
+  --ds-dso-edit-metadata-header-bg: var(--bs-gray-100);
+  --ds-dso-edit-metadata-cell-border: var(--bs-gray-200);
+  --ds-dso-edit-metadata-row-border: var(--bs-gray-400);
 
   --ds-comcol-logo-max-width: 500px;
   --ds-comcol-logo-max-height: 500px;

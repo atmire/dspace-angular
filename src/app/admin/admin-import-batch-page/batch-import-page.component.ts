@@ -32,6 +32,7 @@ import { FileDropzoneNoUploaderComponent } from '../../shared/upload/file-dropzo
 @Component({
   selector: 'ds-batch-import-page',
   templateUrl: './batch-import-page.component.html',
+  styleUrl: './batch-import-page.component.scss',
   imports: [
     FileDropzoneNoUploaderComponent,
     FormsModule,

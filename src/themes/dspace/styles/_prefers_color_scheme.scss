@@ -1,8 +1,7 @@
 /**
- * Dark color scheme mapping for the dspace theme.
+ * Color scheme mapping for the dspace theme.
  *
- * Remaps a small, well-defined set of CSS custom properties
- * (background, surface, text, border) when dark mode is active.
+ * Remaps a small, well-defined set of CSS custom properties (background, surface, text, border).
  *
  * Opt-in: only applies when <html> has both:
  * - `ds-enable-prefers-color-scheme` (accessibility.enablePrefersColorScheme)
@@ -35,6 +34,7 @@ html.ds-enable-prefers-color-scheme.ds-dark {
   --ds-home-news-background-color: #{$gray-800};
   --ds-user-menu-bg: #{$gray-800};
   --ds-loading-dot-color: #{$white};
+  --ds-submission-footer-bg: #{$gray-800};
 
   // Text
   --bs-body-color: #{$gray-300};
@@ -62,8 +62,61 @@ html.ds-enable-prefers-color-scheme.ds-dark {
   --ds-header-navbar-border-bottom-color: #{$gray-700};
   --ds-footer-border: 1px solid #{$gray-700};
 
+  // Tables
+  .table {
+    --bs-table-bg: #{$gray-900};
+    --bs-table-color: #{$gray-300};
+    --bs-table-border-color: #{$gray-700};
+    --bs-table-striped-bg: #{$gray-800};
+    --bs-table-striped-color: #{$gray-300};
+    --bs-table-active-bg: #{$gray-700};
+    --bs-table-active-color: #{$gray-300};
+    --bs-table-hover-bg: #{$gray-700};
+    --bs-table-hover-color: #{$gray-300};
+    --bs-table-accent-bg: #{$gray-900};
+
+    thead th {
+      border-bottom-color: #{$gray-700};
+      border-top-color: #{$gray-700};
+    }
+  }
+
+  // ngx-ui-switch
+  --ds-switch-bg: #{$gray-700};
+  --ds-switch-border-color: #{$gray-600};
+  --ds-switch-label-color: #{$white};
+  --ds-switch-knob-bg: #{$gray-300};
+  --ds-switch-checked-bg: #{$gray-700};
+  --ds-switch-checked-border-color: #{$gray-600};
+  --ds-switch-checked-label-color: #{$white};
+  --ds-switch-checked-knob-bg: #{$white};
+
+  // DSO edit-metadata table
+  --ds-dso-edit-metadata-row-bg: #{$gray-900};
+  --ds-dso-edit-metadata-header-bg: #{$gray-800};
+  --ds-dso-edit-metadata-cell-border: #{$gray-700};
+  --ds-dso-edit-metadata-row-border: #{$gray-700};
+
   .text-dark {
     color: var(--bs-secondary-color) !important;
+  }
+
+  .text-secondary {
+    color: var(--bs-secondary-color) !important;
+  }
+
+  // Outline primary stays dark ($primary) by default; lighten for dark surfaces.
+  .btn-outline-primary {
+    --bs-btn-color: #{lighten($primary, 35%)};
+    --bs-btn-border-color: #{lighten($primary, 35%)};
+    --bs-btn-hover-color: #{$white};
+    --bs-btn-hover-bg: #{lighten($primary, 15%)};
+    --bs-btn-hover-border-color: #{lighten($primary, 15%)};
+    --bs-btn-active-color: #{$white};
+    --bs-btn-active-bg: #{lighten($primary, 10%)};
+    --bs-btn-active-border-color: #{lighten($primary, 10%)};
+    --bs-btn-disabled-color: #{lighten($primary, 25%)};
+    --bs-btn-disabled-border-color: #{lighten($primary, 25%)};
   }
 
   .btn-outline-secondary {

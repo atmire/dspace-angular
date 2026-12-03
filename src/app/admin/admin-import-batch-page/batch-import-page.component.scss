@@ -1,0 +1,29 @@
+:host ::ng-deep .switch {
+  background-color: var(--ds-switch-bg) !important;
+  border-color: var(--ds-switch-border-color) !important;
+  box-shadow: none !important;
+  color: var(--ds-switch-label-color) !important;
+
+  .switch-label-checked,
+  .switch-label-unchecked {
+    color: var(--ds-switch-label-color) !important;
+  }
+
+  small {
+    background: var(--ds-switch-knob-bg) !important;
+  }
+
+  &.checked {
+    background-color: var(--ds-switch-checked-bg) !important;
+    border-color: var(--ds-switch-checked-border-color) !important;
+
+    .switch-label-checked,
+    .switch-label-unchecked {
+      color: var(--ds-switch-checked-label-color) !important;
+    }
+
+    small {
+      background: var(--ds-switch-checked-knob-bg) !important;
+    }
+  }
+}
