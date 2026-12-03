@@ -26,10 +26,10 @@ import {
 import { AlertType } from 'src/app/shared/alert/alert-type';
 
 import {
-  AccessibilitySetting,
   AccessibilitySettingsFormValues,
   AccessibilitySettingsService,
 } from '../../accessibility/accessibility-settings.service';
+import { ColorSchemeService } from '../../accessibility/color-scheme.service';
 import { AlertComponent } from '../../shared/alert/alert.component';
 import { ContextHelpDirective } from '../../shared/context-help.directive';
 
@@ -56,6 +56,7 @@ export class AccessibilitySettingsComponent implements OnInit, OnDestroy {
 
   isAuthenticated: BehaviorSubject<boolean> = new BehaviorSubject(false);
   cookieIsAccepted: BehaviorSubject<boolean> = new BehaviorSubject(false);
+  colorSchemeEnabled = false;
 
   private subscriptions: Subscription[] = [];
 
@@ -65,10 +66,12 @@ export class AccessibilitySettingsComponent implements OnInit, OnDestroy {
     protected notificationsService: NotificationsService,
     protected translateService: TranslateService,
     protected orejimeService: OrejimeService,
+    protected colorSchemeService: ColorSchemeService,
   ) {
   }
 
   ngOnInit() {
+    this.colorSchemeEnabled = this.colorSchemeService.isFeatureEnabled();
     this.updateFormValues();
 
     this.subscriptions.push(
@@ -97,6 +100,7 @@ export class AccessibilitySettingsComponent implements OnInit, OnDestroy {
         if (location !== 'failed') {
           this.notificationsService.success(null, this.translateService.instant('info.accessibility-settings.save-notification.' + location));
           this.updateFormValues();
+          this.colorSchemeService.refreshPreference();
         } else {
           this.notificationsService.error(null, this.translateService.instant('info.accessibility-settings.failed-notification'));
         }
@@ -117,12 +121,14 @@ export class AccessibilitySettingsComponent implements OnInit, OnDestroy {
     this.settingsService.getAll().pipe(take(1)).subscribe(storedSettings => {
       const formValues = this.settingsService.convertStoredValuesToFormValues(storedSettings);
 
-      const settingsRequiringDefaultValue: AccessibilitySetting[] = ['notificationTimeOut', 'liveRegionTimeOut'];
+      const settingsRequiringDefaultValue: Array<'notificationTimeOut' | 'liveRegionTimeOut'> = [
+        'notificationTimeOut',
+        'liveRegionTimeOut',
+      ];
 
       for (const setting of settingsRequiringDefaultValue) {
         if (isEmpty(formValues[setting])) {
-          const defaultValue = this.settingsService.getDefaultValue(setting);
-          formValues[setting] = defaultValue;
+          formValues[setting] = this.settingsService.getDefaultValue(setting);
         }
       }
 
@@ -140,6 +146,7 @@ export class AccessibilitySettingsComponent implements OnInit, OnDestroy {
       } else {
         this.notificationsService.success(null, this.translateService.instant('info.accessibility-settings.reset-notification'));
         this.updateFormValues();
+        this.colorSchemeService.refreshPreference();
       }
     });
   }

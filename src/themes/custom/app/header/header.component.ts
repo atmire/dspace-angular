@@ -9,6 +9,7 @@ import { ContextHelpToggleComponent } from '../../../../app/header/context-help-
 import { HeaderComponent as BaseComponent } from '../../../../app/header/header.component';
 import { ThemedSearchNavbarComponent } from '../../../../app/search-navbar/themed-search-navbar.component';
 import { ThemedAuthNavMenuComponent } from '../../../../app/shared/auth-nav-menu/themed-auth-nav-menu.component';
+import { DarkModeToggleComponent } from '../../../../app/shared/dark-mode-toggle/dark-mode-toggle.component';
 import { ImpersonateNavbarComponent } from '../../../../app/shared/impersonate-navbar/impersonate-navbar.component';
 
 @Component({
@@ -20,6 +21,7 @@ import { ImpersonateNavbarComponent } from '../../../../app/shared/impersonate-n
   imports: [
     AsyncPipe,
     ContextHelpToggleComponent,
+    DarkModeToggleComponent,
     ImpersonateNavbarComponent,
     NgbDropdownModule,
     RouterLink,

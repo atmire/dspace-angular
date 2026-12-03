@@ -74,6 +74,33 @@
       </div>
     </div>
 
+    @if (colorSchemeEnabled) {
+      <div class="mb-3 row">
+        <label [for]="'colorSchemeInput'" class="col-sm-4 col-form-label">
+          {{ 'info.accessibility-settings.colorScheme.label' | translate }}
+        </label>
+
+        <div class="col-sm-4">
+          <select [id]="'colorSchemeInput'"
+                  class="form-select"
+                  [(ngModel)]="formValues.colorScheme"
+                  [ngModelOptions]="{ standalone: true }">
+            <option [ngValue]="''">{{ 'info.accessibility-settings.colorScheme.no-preference' | translate }}</option>
+            <option [ngValue]="'light'">{{ 'info.accessibility-settings.colorScheme.light' | translate }}</option>
+            <option [ngValue]="'dark'">{{ 'info.accessibility-settings.colorScheme.dark' | translate }}</option>
+          </select>
+        </div>
+
+        <div class="col-sm-1" *dsContextHelp="{
+              content: 'info.accessibility-settings.colorScheme.hint',
+              id: 'colorSchemeHelp',
+              iconPlacement: 'right',
+              tooltipPlacement: 'left'
+            }">
+        </div>
+      </div>
+    }
+
     <div role="group">
       <button type="submit" (click)="saveSettings()" class="btn btn-primary me-2">
         {{ 'info.accessibility-settings.submit' | translate }}

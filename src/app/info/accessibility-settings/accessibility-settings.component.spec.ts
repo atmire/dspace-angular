@@ -16,6 +16,7 @@ import { ContextHelpDirective } from 'src/app/shared/context-help.directive';
 
 import { AccessibilitySettingsService } from '../../accessibility/accessibility-settings.service';
 import { getAccessibilitySettingsServiceStub } from '../../accessibility/accessibility-settings.service.stub';
+import { ColorSchemeService } from '../../accessibility/color-scheme.service';
 import { AccessibilitySettingsComponent } from './accessibility-settings.component';
 
 
@@ -27,12 +28,18 @@ describe('AccessibilitySettingsComponent', () => {
   let settingsService: AccessibilitySettingsService;
   let notificationsService: NotificationsServiceStub;
   let orejimeService: OrejimeServiceStub;
+  let colorSchemeService: jasmine.SpyObj<ColorSchemeService>;
 
   beforeEach(waitForAsync(() => {
     authService = new AuthServiceStub();
     settingsService = getAccessibilitySettingsServiceStub();
     notificationsService = new NotificationsServiceStub();
     orejimeService = new OrejimeServiceStub();
+    colorSchemeService = jasmine.createSpyObj('ColorSchemeService', [
+      'isFeatureEnabled',
+      'refreshPreference',
+    ]);
+    colorSchemeService.isFeatureEnabled.and.returnValue(true);
 
     TestBed.configureTestingModule({
       imports: [TranslateModule.forRoot()],
@@ -41,6 +48,7 @@ describe('AccessibilitySettingsComponent', () => {
         { provide: AccessibilitySettingsService, useValue: settingsService },
         { provide: NotificationsService, useValue: notificationsService },
         { provide: OrejimeService, useValue: orejimeService },
+        { provide: ColorSchemeService, useValue: colorSchemeService },
       ],
       schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(AccessibilitySettingsComponent, {

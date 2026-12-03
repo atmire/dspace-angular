@@ -22,7 +22,6 @@ import {
   AccessibilitySettings,
   AccessibilitySettingsFormValues,
   AccessibilitySettingsService,
-  FullAccessibilitySettings,
 } from './accessibility-settings.service';
 
 
@@ -130,18 +129,62 @@ describe('accessibilitySettingsService', () => {
       expect(service.getAllSettingsFromCookie).toHaveBeenCalled();
     });
 
-    it('should not attempt to get the settings from the cookie if the settings from metadata are not empty', () => {
-      const settings: AccessibilitySettings = {
+    it('should merge cookie values for keys missing from metadata', () => {
+      const metadata: AccessibilitySettings = {
         notificationTimeOut: '1000',
+      };
+      const cookie: AccessibilitySettings = {
+        colorScheme: 'dark',
+        liveRegionTimeOut: '2000',
       };
 
       service.getAllSettingsFromAuthenticatedUserMetadata =
-        jasmine.createSpy('getAllSettingsFromAuthenticatedUserMetadata').and.returnValue(of(settings));
+        jasmine.createSpy('getAllSettingsFromAuthenticatedUserMetadata').and.returnValue(of(metadata));
 
-      service.getAllSettingsFromCookie = jasmine.createSpy('getAllSettingsFromCookie').and.returnValue({ });
+      service.getAllSettingsFromCookie = jasmine.createSpy('getAllSettingsFromCookie').and.returnValue(cookie);
 
-      service.getAll().subscribe();
-      expect(service.getAllSettingsFromCookie).not.toHaveBeenCalled();
+      service.getAll().subscribe(value => expect(value).toEqual({
+        notificationTimeOut: '1000',
+        liveRegionTimeOut: '2000',
+        colorScheme: 'dark',
+      }));
+      expect(service.getAllSettingsFromCookie).toHaveBeenCalled();
+    });
+
+    it('should prefer non-empty metadata values over cookie values for the same key', () => {
+      const metadata: AccessibilitySettings = {
+        colorScheme: 'light',
+      };
+      const cookie: AccessibilitySettings = {
+        colorScheme: 'dark',
+      };
+
+      service.getAllSettingsFromAuthenticatedUserMetadata =
+        jasmine.createSpy('getAllSettingsFromAuthenticatedUserMetadata').and.returnValue(of(metadata));
+
+      service.getAllSettingsFromCookie = jasmine.createSpy('getAllSettingsFromCookie').and.returnValue(cookie);
+
+      service.getAll().subscribe(value => expect(value).toEqual({
+        colorScheme: 'light',
+      }));
+    });
+
+    it('should fall back to cookie when metadata has no preference for a key', () => {
+      const metadata: AccessibilitySettings = {
+        colorScheme: '',
+      };
+      const cookie: AccessibilitySettings = {
+        colorScheme: 'dark',
+      };
+
+      service.getAllSettingsFromAuthenticatedUserMetadata =
+        jasmine.createSpy('getAllSettingsFromAuthenticatedUserMetadata').and.returnValue(of(metadata));
+
+      service.getAllSettingsFromCookie = jasmine.createSpy('getAllSettingsFromCookie').and.returnValue(cookie);
+
+      service.getAll().subscribe(value => expect(value).toEqual({
+        colorScheme: 'dark',
+      }));
     });
 
     it('should return an empty object if both are empty', () => {
@@ -399,10 +442,12 @@ describe('accessibilitySettingsService', () => {
         notificationTimeOutEnabled: true,
         notificationTimeOut: '0',
         liveRegionTimeOut: null,
+        colorScheme: '',
       };
 
-      const storedValues: FullAccessibilitySettings = service.convertFormValuesToStoredValues(formValues);
+      const storedValues: AccessibilitySettings = service.convertFormValuesToStoredValues(formValues);
       expect('notificationTimeOut' in storedValues).toBeFalse();
+      expect('colorScheme' in storedValues).toBeFalse();
     });
   });
 
@@ -411,9 +456,11 @@ describe('accessibilitySettingsService', () => {
       notificationTimeOutEnabled: true,
       notificationTimeOut: '3',
       liveRegionTimeOut: null,
+      colorScheme: 'dark',
     };
 
-    const storedValues: FullAccessibilitySettings = service.convertFormValuesToStoredValues(formValues);
+    const storedValues: AccessibilitySettings = service.convertFormValuesToStoredValues(formValues);
     expect('notificationTimeOut' in storedValues).toBeTrue();
+    expect(storedValues.colorScheme).toEqual('dark');
   });
 });

@@ -711,8 +711,8 @@ geospatialMapViewer:
 accessibility:
   # The duration in days after which the accessibility settings cookie expires
   cookieExpirationDuration: 7
-  # When true, honour the OS prefers-color-scheme: dark preference by remapping
-  # a small set of CSS custom properties (background, surface, text, border).
+  # When true, enable light/dark color scheme support (OS preference by default,
+  # overridable via header control or Accessibility settings: no preference / light / dark).
   enablePrefersColorScheme: false
 
 # Configuration for layout customization of metadata rendering in Item page

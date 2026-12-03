@@ -16,6 +16,7 @@ import { of } from 'rxjs';
 
 import { ThemedSearchNavbarComponent } from '../search-navbar/themed-search-navbar.component';
 import { ThemedAuthNavMenuComponent } from '../shared/auth-nav-menu/themed-auth-nav-menu.component';
+import { DarkModeToggleComponent } from '../shared/dark-mode-toggle/dark-mode-toggle.component';
 import { HostWindowService } from '../shared/host-window.service';
 import { ImpersonateNavbarComponent } from '../shared/impersonate-navbar/impersonate-navbar.component';
 import { ThemedLangSwitchComponent } from '../shared/lang-switch/themed-lang-switch.component';
@@ -56,7 +57,7 @@ describe('HeaderComponent', () => {
       schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(HeaderComponent, {
-        remove: { imports: [ ThemedLangSwitchComponent, ThemedSearchNavbarComponent, ContextHelpToggleComponent, ThemedAuthNavMenuComponent, ImpersonateNavbarComponent] },
+        remove: { imports: [ ThemedLangSwitchComponent, ThemedSearchNavbarComponent, ContextHelpToggleComponent, DarkModeToggleComponent, ThemedAuthNavMenuComponent, ImpersonateNavbarComponent] },
       })
       .compileComponents();  // compile template and css
   }));

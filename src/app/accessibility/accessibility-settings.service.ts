@@ -40,11 +40,18 @@ import { environment } from '../../environments/environment';
 export const ACCESSIBILITY_SETTINGS_METADATA_KEY = 'dspace.accessibility.settings';
 
 /**
+ * Stored / form values for the color scheme preference.
+ * Empty string means "no preference" (follow the OS / machine setting).
+ */
+export const colorSchemePreferences = ['', 'light', 'dark'] as const;
+export type ColorSchemePreference = typeof colorSchemePreferences[number];
+
+/**
  * Array containing all possible accessibility settings.
  * When adding new settings, make sure to add the new setting to the accessibility-settings component form.
  * The converter methods to convert from stored format to form format (and vice-versa) need to be updated as well.
  */
-export const accessibilitySettingKeys = ['notificationTimeOut', 'liveRegionTimeOut'] as const;
+export const accessibilitySettingKeys = ['notificationTimeOut', 'liveRegionTimeOut', 'colorScheme'] as const;
 
 /**
  * Type representing the possible accessibility settings
@@ -68,6 +75,7 @@ export interface AccessibilitySettingsFormValues {
   notificationTimeOutEnabled: boolean,
   notificationTimeOut: string,
   liveRegionTimeOut: string,
+  colorScheme: ColorSchemePreference,
 }
 
 /**
@@ -113,13 +121,36 @@ export class AccessibilitySettingsService {
   }
 
   /**
-   * Get all currently stored accessibility settings
+   * Get all currently stored accessibility settings.
+   *
+   * Per-setting priority (see color scheme use cases):
+   * - Authenticated user metadata value, when present and non-empty
+   * - Else cookie value, when present and non-empty
+   * - Else unset (callers apply their own defaults, e.g. OS color scheme)
    */
   getAll(): Observable<AccessibilitySettings> {
     return this.getAllSettingsFromAuthenticatedUserMetadata().pipe(
-      map(value => isNotEmpty(value) ? value : this.getAllSettingsFromCookie()),
-      map(value => isNotEmpty(value) ? value : {}),
+      map((metadata) => this.mergeSettings(metadata, this.getAllSettingsFromCookie())),
     );
+  }
+
+  /**
+   * Merge cookie and metadata settings. Non-empty metadata values win per key;
+   * cookie values fill in any keys the user has not set on their profile.
+   */
+  mergeSettings(
+    metadata: AccessibilitySettings = {},
+    cookie: AccessibilitySettings = {},
+  ): AccessibilitySettings {
+    const merged: AccessibilitySettings = {};
+    for (const key of accessibilitySettingKeys) {
+      if (isNotEmpty(metadata?.[key])) {
+        merged[key] = metadata[key];
+      } else if (isNotEmpty(cookie?.[key])) {
+        merged[key] = cookie[key];
+      }
+    }
+    return merged;
   }
 
   /**
@@ -282,6 +313,8 @@ export class AccessibilitySettingsService {
         return millisecondsToSeconds(environment.notifications.timeOut.toString());
       case 'liveRegionTimeOut':
         return millisecondsToSeconds(environment.liveRegion.messageTimeOutDurationMs.toString());
+      case 'colorScheme':
+        return '';
       default:
         return '';
     }
@@ -290,8 +323,8 @@ export class AccessibilitySettingsService {
   /**
    * Convert values in the provided accessibility settings object to values ready to be stored.
    */
-  convertFormValuesToStoredValues(settings: AccessibilitySettingsFormValues): FullAccessibilitySettings {
-    const storedValues = {
+  convertFormValuesToStoredValues(settings: AccessibilitySettingsFormValues): AccessibilitySettings {
+    const storedValues: AccessibilitySettings = {
       notificationTimeOut: settings.notificationTimeOutEnabled ?
         secondsToMilliseconds(settings.notificationTimeOut) : '0',
       liveRegionTimeOut: secondsToMilliseconds(settings.liveRegionTimeOut),
@@ -302,6 +335,11 @@ export class AccessibilitySettingsService {
     // Keeping it at 0 would mean the notifications are not automatically removed.
     if (settings.notificationTimeOutEnabled && settings.notificationTimeOut === '0') {
       delete storedValues.notificationTimeOut;
+    }
+
+    // Empty / no preference is stored as an absent value so cookie or OS default can apply.
+    if (isNotEmpty(settings.colorScheme)) {
+      storedValues.colorScheme = settings.colorScheme;
     }
 
     return storedValues;
@@ -315,7 +353,19 @@ export class AccessibilitySettingsService {
       notificationTimeOutEnabled: parseFloat(settings.notificationTimeOut) !== 0,
       notificationTimeOut: millisecondsToSeconds(settings.notificationTimeOut),
       liveRegionTimeOut: millisecondsToSeconds(settings.liveRegionTimeOut),
+      colorScheme: this.normalizeColorScheme(settings.colorScheme),
     };
+  }
+
+  /**
+   * Normalize a stored color scheme value to a known preference.
+   * Unknown or missing values become "no preference" (empty string).
+   */
+  normalizeColorScheme(value: string): ColorSchemePreference {
+    if (value === 'light' || value === 'dark') {
+      return value;
+    }
+    return '';
   }
 
   /**
@@ -329,6 +379,8 @@ export class AccessibilitySettingsService {
           true;
       case 'liveRegionTimeOut':
         return hasNoValue(formValues.liveRegionTimeOut) || parseFloat(formValues.liveRegionTimeOut) > 0;
+      case 'colorScheme':
+        return colorSchemePreferences.includes(formValues.colorScheme);
       default:
         throw new Error(`Unhandled accessibility setting during validity check: ${setting}`);
     }

@@ -14,6 +14,7 @@ import { HeaderComponent as BaseComponent } from '../../../../app/header/header.
 import { ThemedNavbarComponent } from '../../../../app/navbar/themed-navbar.component';
 import { ThemedSearchNavbarComponent } from '../../../../app/search-navbar/themed-search-navbar.component';
 import { ThemedAuthNavMenuComponent } from '../../../../app/shared/auth-nav-menu/themed-auth-nav-menu.component';
+import { DarkModeToggleComponent } from '../../../../app/shared/dark-mode-toggle/dark-mode-toggle.component';
 import { ImpersonateNavbarComponent } from '../../../../app/shared/impersonate-navbar/impersonate-navbar.component';
 
 /**
@@ -26,6 +27,7 @@ import { ImpersonateNavbarComponent } from '../../../../app/shared/impersonate-n
   imports: [
     AsyncPipe,
     ContextHelpToggleComponent,
+    DarkModeToggleComponent,
     ImpersonateNavbarComponent,
     NgbDropdownModule,
     RouterLink,

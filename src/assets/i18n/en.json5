@@ -2403,6 +2403,16 @@
 
   "info.accessibility-settings.cookie-warning": "Saving the accessibility settings is currently not possible. Either log in to save the settings in user data, or accept the 'Accessibility Settings' cookie using the 'Cookie Settings' menu at the bottom of the page. Once the cookie has been accepted, you can reload the page to remove this message.",
 
+  "info.accessibility-settings.colorScheme.label": "Color scheme",
+
+  "info.accessibility-settings.colorScheme.hint": "Choose light or dark mode, or leave as no preference to follow your device/OS setting.",
+
+  "info.accessibility-settings.colorScheme.no-preference": "Use system preference",
+
+  "info.accessibility-settings.colorScheme.light": "Light",
+
+  "info.accessibility-settings.colorScheme.dark": "Dark",
+
   "info.accessibility-settings.disableNotificationTimeOut.label": "Automatically close notifications after time out",
 
   "info.accessibility-settings.disableNotificationTimeOut.hint": "When this toggle is activated, notifications will close automatically after the time out passes. When deactivated, notifications will remain open until manually closed.",
@@ -3977,6 +3987,14 @@
   "nav.community-browse.header": "By Community",
 
   "nav.context-help-toggle": "Toggle context help",
+
+  "nav.color-scheme": "Color scheme",
+
+  "nav.color-scheme.no-preference": "Use system preference",
+
+  "nav.color-scheme.light": "Light",
+
+  "nav.color-scheme.dark": "Dark",
 
   "nav.language": "Language switch",
 

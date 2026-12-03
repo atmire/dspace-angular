@@ -1,0 +1,40 @@
+@if (enabled) {
+  <div ngbDropdown class="navbar-nav" display="dynamic" placement="bottom-right">
+    <button role="button"
+            [attr.aria-label]="'nav.color-scheme' | translate"
+            aria-controls="color-scheme-menu-list"
+            aria-haspopup="menu"
+            class="dropdown-toggle btn btn-link px-0"
+            [title]="'nav.color-scheme' | translate"
+            (click)="$event.preventDefault()"
+            data-bs-toggle="dropdown"
+            ngbDropdownToggle
+            data-test="dark-mode-toggle"
+            tabindex="0">
+      @if (isDark$ | async) {
+        <i class="fas fa-moon fa-lg fa-fw" aria-hidden="true"></i>
+      } @else {
+        <i class="fas fa-sun fa-lg fa-fw" aria-hidden="true"></i>
+      }
+    </button>
+    <div ngbDropdownMenu
+         class="dropdown-menu"
+         [attr.aria-label]="'nav.color-scheme' | translate"
+         id="color-scheme-menu-list"
+         role="listbox">
+      @defer {
+        @for (option of options; track option) {
+          <div class="dropdown-item"
+               tabindex="0"
+               role="option"
+               (keyup.enter)="usePreference(option)"
+               (click)="usePreference(option)"
+               [attr.aria-selected]="option === (preference$ | async)"
+               [class.active]="option === (preference$ | async)">
+            {{ optionLabelKey(option) | translate }}
+          </div>
+        }
+      }
+    </div>
+  </div>
+}

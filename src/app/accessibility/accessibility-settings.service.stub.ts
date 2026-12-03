@@ -35,9 +35,21 @@ export class AccessibilitySettingsServiceStub {
 
   convertFormValuesToStoredValues = jasmine.createSpy('convertFormValuesToStoredValues').and.returnValue({});
 
-  convertStoredValuesToFormValues = jasmine.createSpy('convertStoredValuesToFormValues').and.returnValue({});
+  convertStoredValuesToFormValues = jasmine.createSpy('convertStoredValuesToFormValues').and.returnValue({
+    notificationTimeOutEnabled: true,
+    notificationTimeOut: '5',
+    liveRegionTimeOut: '5',
+    colorScheme: '',
+  });
 
   getDefaultValue = jasmine.createSpy('getPlaceholder').and.returnValue('placeholder');
+
+  normalizeColorScheme = jasmine.createSpy('normalizeColorScheme').and.callFake((value: string) => {
+    if (value === 'light' || value === 'dark') {
+      return value;
+    }
+    return '';
+  });
 
   isValid = jasmine.createSpy('isValid').and.returnValue(true);
 

@@ -11,6 +11,7 @@ import { Observable } from 'rxjs';
 
 import { ThemedSearchNavbarComponent } from '../search-navbar/themed-search-navbar.component';
 import { ThemedAuthNavMenuComponent } from '../shared/auth-nav-menu/themed-auth-nav-menu.component';
+import { DarkModeToggleComponent } from '../shared/dark-mode-toggle/dark-mode-toggle.component';
 import { HostWindowService } from '../shared/host-window.service';
 import { ImpersonateNavbarComponent } from '../shared/impersonate-navbar/impersonate-navbar.component';
 import { ThemedLangSwitchComponent } from '../shared/lang-switch/themed-lang-switch.component';
@@ -28,6 +29,7 @@ import { ContextHelpToggleComponent } from './context-help-toggle/context-help-t
   imports: [
     AsyncPipe,
     ContextHelpToggleComponent,
+    DarkModeToggleComponent,
     ImpersonateNavbarComponent,
     NgbDropdownModule,
     RouterLink,
